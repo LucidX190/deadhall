@@ -1,0 +1,51 @@
+name: DeadHall
+options:
+  bundleIdPrefix: com.deadhall
+  deploymentTarget:
+    iOS: "15.0"
+    watchOS: "8.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  # iPhone companion app. Exists mainly to carry the watch app onto the device.
+  DeadHall:
+    type: application
+    platform: iOS
+    sources:
+      - HostApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadhall.app
+        INFOPLIST_FILE: HostApp/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: DeadHall Watch App
+        embed: true
+
+  # The actual game, running on the watch.
+  DeadHall Watch App:
+    type: application
+    platform: watchOS
+    sources:
+      - path: DeadHall Watch App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deadhall.app.watchkitapp
+        INFOPLIST_FILE: DeadHall Watch App/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "4"
+        WATCHOS_DEPLOYMENT_TARGET: "8.0"
+        SDKROOT: watchos
